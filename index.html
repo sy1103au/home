@@ -3,85 +3,125 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Su Yao 的快乐星球 🌈</title>
+<title>Su Yao 的快乐星球 · 2027 🎆</title>
 <style>
 :root{--ink:#3b2355;--pink:#ff5d8f;--sun:#ffd23f;--sky:#3ec5ff;--mint:#3ddc97;--grape:#9b5de5}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"PingFang SC","Microsoft YaHei",ui-rounded,system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#fff3b0,#ffd0e0 45%,#c9ecff);min-height:100vh;overflow-x:hidden;line-height:1.7}
+html{scroll-behavior:smooth}
+body{font-family:"PingFang SC","Microsoft YaHei",ui-rounded,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#ffd0e0,#fff3b0 50%,#c9ecff);min-height:100vh;overflow-x:hidden;line-height:1.7}
 section{max-width:760px;margin:0 auto;padding:48px 20px;text-align:center}
-.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.night{background:linear-gradient(180deg,#140b33,#3b2070 55%,#8a3d8f 85%,#ffd0e0);color:#fff}
+.hero{min-height:96vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .name{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(6px,2vw,14px);margin:18px 0}
 .key{font:900 clamp(34px,11vw,82px)/1 ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;width:1.35em;height:1.55em;border:4px solid var(--ink);border-radius:22px;box-shadow:0 8px 0 var(--ink);color:#fff;cursor:pointer;-webkit-text-stroke:2px var(--ink)}
 .key.gap{visibility:hidden;width:.3em;border:0}
 .jump{animation:jump .5s}
 @keyframes jump{35%{transform:translateY(-30px) rotate(-10deg) scale(1.1)}70%{transform:translateY(4px) rotate(5deg)}}
 h1{font-size:clamp(22px,5vw,32px)}h2{font-size:clamp(24px,6vw,34px);margin-bottom:8px}
-.card{background:#fff;border:4px solid var(--ink);border-radius:28px;box-shadow:8px 8px 0 var(--ink);padding:28px 22px;margin-top:22px}
-.btn{display:inline-block;font:inherit;font-weight:800;font-size:18px;background:var(--sun);color:var(--ink);border:3px solid var(--ink);border-radius:99px;padding:12px 28px;box-shadow:0 5px 0 var(--ink);cursor:pointer;margin-top:16px}
+.year{font:900 clamp(76px,24vw,180px)/1.05 ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;background:linear-gradient(90deg,#ffd23f,#ff5d8f,#3ec5ff,#ffd23f);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:300%}}
+.clock{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.clock div{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:16px;min-width:68px;padding:6px;font-weight:700;font-size:13px}
+.clock b{display:block;font-size:28px;font-variant-numeric:tabular-nums;line-height:1.2}
+.card{background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:28px;box-shadow:8px 8px 0 var(--ink);padding:28px 22px;margin-top:22px}
+.btn{display:inline-block;font:inherit;font-weight:800;font-size:18px;background:var(--sun);color:var(--ink);border:3px solid var(--ink);border-radius:99px;padding:12px 28px;box-shadow:0 5px 0 var(--ink);cursor:pointer;margin-top:16px;text-decoration:none}
 .btn:active,.key:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
-button:focus-visible{outline:4px dashed var(--grape);outline-offset:4px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:4px dashed var(--grape);outline-offset:4px}
 #fortune{min-height:110px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
 #sky{position:relative;height:380px;overflow:hidden;background:linear-gradient(#aee2ff,#eaf8ff);padding:0;touch-action:manipulation}
-.balloon{position:absolute;bottom:-90px;width:58px;height:72px;border:3px solid var(--ink);border-radius:50% 50% 50% 50%/45% 45% 55% 55%;cursor:pointer;animation:rise linear forwards}
+.balloon{position:absolute;bottom:-90px;width:58px;height:72px;border:3px solid var(--ink);border-radius:50% 50% 50% 50%/45% 45% 55% 55%;cursor:pointer;animation:rise linear forwards;font-size:28px}
 .balloon::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:28px;background:var(--ink)}
 @keyframes rise{to{transform:translateY(-520px)}}
 #score{font-size:20px;font-weight:800;margin-top:16px}
+input{font:inherit;font-size:17px;width:100%;border:3px solid var(--ink);border-radius:16px;padding:12px 16px;color:var(--ink)}
+#wishes{list-style:none;margin-top:18px;text-align:left}
+#wishes li{background:#fff3b0;border:3px solid var(--ink);border-radius:16px;padding:8px 14px;margin-top:10px;overflow-wrap:anywhere}
 #letter{display:none;text-align:left;white-space:pre-line;font-size:18px}
 .open#letter{display:block;animation:pop .5s}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 .bit{position:fixed;pointer-events:none;font-size:24px;z-index:9;animation:fly .9s ease-out forwards}
 @keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(300deg);opacity:0}}
+#fw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
 footer{text-align:center;padding:30px;font-weight:700}
-@media (prefers-reduced-motion:reduce){.jump,.bit{animation-duration:.01s}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.jump,.bit{animation-duration:.01s}.year{animation:none}}
 </style>
 </head>
 <body>
+<canvas id="fw" aria-hidden="true"></canvas>
+
+<div class="night">
 <section class="hero">
-  <h1>👋 嗨！欢迎来到</h1>
+  <h1 id="greet">✨ 2027 马上就到啦</h1>
+  <div class="year">2027</div>
   <div class="name" id="name" aria-label="Su Yao"></div>
   <h1>的快乐星球 🌈</h1>
-  <p>点一点字母，它们会唱歌哦 🎵<br>点空白的地方，也有惊喜</p>
-  <a class="btn" href="#fun" style="text-decoration:none">开始玩 👇</a>
+  <p id="countLabel">距离 2027 年还有</p>
+  <div class="clock" id="clock" role="timer">
+    <div><b id="d">0</b>天</div><div><b id="h">0</b>时</div><div><b id="m">0</b>分</div><div><b id="s">0</b>秒</div>
+  </div>
+  <div>
+    <button class="btn" id="boom">🎆 放个烟花</button>
+    <a class="btn" href="#fun">开始玩 👇</a>
+  </div>
 </section>
+</div>
 
 <section id="fun">
-  <h2>🎁 今日开心签</h2>
-  <div class="card"><div id="fortune" aria-live="polite">今天的好运藏在下面的按钮里</div><button class="btn" id="draw">抽一支</button></div>
+  <h2>🧧 2027 新年签</h2>
+  <div class="card"><div id="fortune" aria-live="polite">你的新年好运藏在下面的按钮里</div><button class="btn" id="draw">抽一支</button></div>
 </section>
 
 <section>
-  <h2>🎈 戳气球</h2>
-  <p>戳破 15 个气球，解锁一个秘密</p>
+  <h2>🎈 戳气球，迎新年</h2>
+  <p>戳够 27 分解锁新年秘密，金色气球算 3 分哦</p>
   <div class="card" id="sky"></div>
-  <div id="score" aria-live="polite">已戳破：0 / 15</div>
+  <div id="score" aria-live="polite">得分：0 / 27</div>
 </section>
 
 <section>
-  <h2>💌 有一封给你的信</h2>
+  <h2>🌟 2027 愿望瓶</h2>
+  <p>写下新年愿望，它会留在你这台设备的浏览器里</p>
+  <div class="card">
+    <form id="wishForm">
+      <input id="wish" maxlength="60" placeholder="2027 年，我想……" aria-label="新年愿望">
+      <button class="btn">放进瓶子 🫙</button>
+    </form>
+    <ul id="wishes" aria-live="polite"></ul>
+  </div>
+</section>
+
+<section>
+  <h2>💌 有一封新年信</h2>
   <button class="btn" id="openLetter">拆开看看</button>
   <div class="card" id="letter"></div>
 </section>
 
-<footer>✨ 愿你每天都笑得很大声 ✨</footer>
+<footer>✨ 2027，愿你每天都笑得很大声 ✨</footer>
 
 <script>
 /* ====== 想改文字，只改这里 ====== */
 const LETTER = `亲爱的 Su Yao：
 
-这是一个只属于你的小网站。
-你总是那么活泼开朗，好像走到哪里，哪里就亮起来。
-希望你不开心的时候来这里戳戳气球，开心的时候也来。
+新年快乐！
+快乐星球升级啦，欢迎来到 2027 版。
 
-愿你一直这么闪闪发光 ✨`;
-const SECRET = "🏆 秘密解锁：你是全宇宙气球都认输的快乐冠军！";
+你总是那么活泼开朗，好像走到哪里，哪里就亮起来。
+新的一年，愿你想做的事都敢去试，
+开心的时候笑得很大声，
+不开心的时候，记得这里永远有气球给你戳。
+
+愿 2027 年的你，继续闪闪发光 ✨`;
+const SECRET = "🏆 秘密解锁：2027 年度快乐冠军就是你！";
 const FORTUNES = [
- "🌞 大吉：今天笑一次，好运加一倍","🍰 宜吃甜食，热量由快乐抵消","🍀 你随口一句话，会让别人开心一整天",
- "🎤 宜大声唱歌，跑调也算才华","🧋 会有一杯很好喝的东西在等你","🐱 可能遇到一只愿意理你的小猫",
- "🌈 烦恼自动过期，请放心丢掉","📸 今天的你特别上镜","💤 宜睡懒觉，梦里有好事","🎉 一个小惊喜正在路上"];
+ "🌞 大吉：2027 第一好运已送达","🍰 宜吃甜食，新年的热量不算数","🍀 你随口一句话，会让别人开心一整天",
+ "🎤 宜大声唱歌，跑调也算才华","🚀 今年会学会一个很酷的新本领","🐱 可能遇到一只愿意理你的小猫",
+ "🌈 旧烦恼已过期，请留在 2026","📸 今年的你特别上镜","💤 宜睡懒觉，梦里有好事","🎉 一个大惊喜正在路上",
+ "🤝 会遇到很聊得来的朋友","🐑 羊年预告：喜气洋洋，好事成双"];
 /* ================================ */
 
 const $ = id => document.getElementById(id);
 const colors = ["#ff5d8f","#ffd23f","#3ec5ff","#3ddc97","#9b5de5","#ff8c42"];
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 let ac;
 function beep(f){
   try{
@@ -104,6 +144,56 @@ function burst(x,y,n=10){
     document.body.appendChild(s); setTimeout(()=>s.remove(),900);
   }
 }
+
+/* 烟花 */
+const cv=$("fw"), cx=cv.getContext("2d");
+let sparks=[], running=false;
+function size(){cv.width=innerWidth; cv.height=innerHeight;}
+size(); addEventListener("resize",size);
+function firework(x=innerWidth*(.15+Math.random()*.7), y=innerHeight*(.12+Math.random()*.35)){
+  if(calm){burst(x,y,6); return;}
+  const c=colors[Math.random()*colors.length|0];
+  for(let i=0;i<70;i++){
+    const a=Math.random()*Math.PI*2, v=1+Math.random()*5;
+    sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,c});
+  }
+  if(!running){running=true; requestAnimationFrame(draw);}
+}
+function draw(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  sparks=sparks.filter(p=>p.life>0);
+  for(const p of sparks){
+    p.x+=p.vx; p.y+=p.vy; p.vx*=.97; p.vy=p.vy*.97+.06; p.life-=.014;
+    cx.globalAlpha=Math.max(p.life,0); cx.fillStyle=p.c;
+    cx.beginPath(); cx.arc(p.x,p.y,3,0,7); cx.fill();
+  }
+  if(sparks.length) requestAnimationFrame(draw); else running=false;
+}
+function show(n){for(let i=0;i<n;i++) setTimeout(()=>{firework(); beep(300+Math.random()*600);},i*350);}
+$("boom").onclick=()=>show(3);
+
+/* 倒计时：跨年 → 春节（2027-02-06 羊年）。网址后加 ?test 可预览零点效果 */
+const newYear = location.search.includes("test") ? new Date(Date.now()+8000) : new Date(2027,0,1);
+const cny = new Date(2027,1,6);
+let phase=null;
+function tick(){
+  const now=Date.now();
+  const p = now<newYear ? 0 : now<cny ? 1 : 2;
+  if(p!==phase){
+    const crossed = phase===0 && p===1;
+    phase=p;
+    $("greet").textContent=["✨ 2027 马上就到啦","🎆 2027 新年快乐！","🐑 羊年大吉！"][p];
+    $("countLabel").textContent=["距离 2027 年还有","距离春节（羊年）还有","喜气洋洋过羊年 🧧"][p];
+    $("clock").style.display = p===2 ? "none" : "";
+    if(crossed) show(14); else if(p>0) show(5);
+  }
+  if(p===2) return;
+  let t=Math.max(0,Math.ceil(((p===0?newYear:cny)-now)/1000));
+  $("d").textContent=t/86400|0; $("h").textContent=t/3600%24|0;
+  $("m").textContent=t/60%60|0; $("s").textContent=t%60;
+}
+tick(); setInterval(tick,250);
+
 const notes=[523,587,659,784,880]; let k=0;
 [..."SU YAO"].forEach((c,i)=>{
   const b=document.createElement("button");
@@ -116,33 +206,56 @@ const notes=[523,587,659,784,880]; let k=0;
   $("name").appendChild(b);
 });
 document.addEventListener("click",e=>{
-  if(!e.target.closest("button,a,.card")) burst(e.clientX,e.clientY);
+  if(e.target.closest("button,a,input,.card")) return;
+  if(e.target.closest(".night")) firework(e.clientX,e.clientY); else burst(e.clientX,e.clientY);
 });
+
 let last=-1;
 $("draw").onclick=e=>{
   let i; do{i=Math.random()*FORTUNES.length|0}while(i===last); last=i;
   $("fortune").textContent=FORTUNES[i];
   const r=e.target.getBoundingClientRect(); burst(r.x+r.width/2,r.y,8); beep(880);
 };
-let score=0, visible=false;
+
+let score=0, visible=false, won=false;
 new IntersectionObserver(e=>visible=e[0].isIntersecting).observe($("sky"));
 setInterval(()=>{
   if(!visible||document.hidden) return;
   const b=document.createElement("button");
-  b.className="balloon"; b.setAttribute("aria-label","气球");
+  const gold=Math.random()<.15;
+  b.className="balloon"; b.setAttribute("aria-label",gold?"金色气球":"气球");
   b.style.left=Math.random()*($("sky").clientWidth-64)+"px";
-  b.style.background=colors[Math.random()*colors.length|0];
+  b.style.background=gold?"radial-gradient(circle at 35% 30%,#fff8c4,#f5b400)":colors[Math.random()*colors.length|0];
+  if(gold) b.textContent="🧧";
   b.style.animationDuration=(4+Math.random()*3)+"s";
   b.onpointerdown=b.onclick=()=>{
     if(b.dataset.done) return; b.dataset.done=1;
     const r=b.getBoundingClientRect(); burst(r.x+20,r.y+20,6); beep(400+Math.random()*500); b.remove();
-    score++;
-    $("score").textContent = score<15 ? `已戳破：${score} / 15` : `${SECRET}（${score} 个）`;
-    if(score===15) burst(innerWidth/2,innerHeight/2,60);
+    score+=gold?3:1;
+    $("score").textContent = score<27 ? `得分：${score} / 27` : `${SECRET}（${score} 分）`;
+    if(score>=27&&!won){won=true; show(8);}
   };
   b.onanimationend=()=>b.remove();
   $("sky").appendChild(b);
 },600);
+
+/* 愿望瓶 */
+let wishes=[];
+try{const w=JSON.parse(localStorage.getItem("wishes2027")); if(Array.isArray(w)) wishes=w;}catch(e){}
+function renderWishes(){
+  $("wishes").replaceChildren(...wishes.map(w=>{
+    const li=document.createElement("li"); li.textContent="🌟 "+w; return li;
+  }));
+}
+renderWishes();
+$("wishForm").onsubmit=e=>{
+  e.preventDefault();
+  const v=$("wish").value.trim(); if(!v) return;
+  wishes.push(v); $("wish").value="";
+  try{localStorage.setItem("wishes2027",JSON.stringify(wishes));}catch(err){}
+  renderWishes(); firework(); beep(784);
+};
+
 $("letter").textContent=LETTER;
 $("openLetter").onclick=e=>{
   $("letter").classList.add("open"); e.target.style.display="none";
