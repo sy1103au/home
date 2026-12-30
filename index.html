@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Su Yao 的快乐星球 🌈</title>
+<style>
+:root{--ink:#3b2355;--pink:#ff5d8f;--sun:#ffd23f;--sky:#3ec5ff;--mint:#3ddc97;--grape:#9b5de5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei",ui-rounded,system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#fff3b0,#ffd0e0 45%,#c9ecff);min-height:100vh;overflow-x:hidden;line-height:1.7}
+section{max-width:760px;margin:0 auto;padding:48px 20px;text-align:center}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.name{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(6px,2vw,14px);margin:18px 0}
+.key{font:900 clamp(34px,11vw,82px)/1 ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;width:1.35em;height:1.55em;border:4px solid var(--ink);border-radius:22px;box-shadow:0 8px 0 var(--ink);color:#fff;cursor:pointer;-webkit-text-stroke:2px var(--ink)}
+.key.gap{visibility:hidden;width:.3em;border:0}
+.jump{animation:jump .5s}
+@keyframes jump{35%{transform:translateY(-30px) rotate(-10deg) scale(1.1)}70%{transform:translateY(4px) rotate(5deg)}}
+h1{font-size:clamp(22px,5vw,32px)}h2{font-size:clamp(24px,6vw,34px);margin-bottom:8px}
+.card{background:#fff;border:4px solid var(--ink);border-radius:28px;box-shadow:8px 8px 0 var(--ink);padding:28px 22px;margin-top:22px}
+.btn{display:inline-block;font:inherit;font-weight:800;font-size:18px;background:var(--sun);color:var(--ink);border:3px solid var(--ink);border-radius:99px;padding:12px 28px;box-shadow:0 5px 0 var(--ink);cursor:pointer;margin-top:16px}
+.btn:active,.key:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+button:focus-visible{outline:4px dashed var(--grape);outline-offset:4px}
+#fortune{min-height:110px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+#sky{position:relative;height:380px;overflow:hidden;background:linear-gradient(#aee2ff,#eaf8ff);padding:0;touch-action:manipulation}
+.balloon{position:absolute;bottom:-90px;width:58px;height:72px;border:3px solid var(--ink);border-radius:50% 50% 50% 50%/45% 45% 55% 55%;cursor:pointer;animation:rise linear forwards}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:28px;background:var(--ink)}
+@keyframes rise{to{transform:translateY(-520px)}}
+#score{font-size:20px;font-weight:800;margin-top:16px}
+#letter{display:none;text-align:left;white-space:pre-line;font-size:18px}
+.open#letter{display:block;animation:pop .5s}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.bit{position:fixed;pointer-events:none;font-size:24px;z-index:9;animation:fly .9s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(300deg);opacity:0}}
+footer{text-align:center;padding:30px;font-weight:700}
+@media (prefers-reduced-motion:reduce){.jump,.bit{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <h1>👋 嗨！欢迎来到</h1>
+  <div class="name" id="name" aria-label="Su Yao"></div>
+  <h1>的快乐星球 🌈</h1>
+  <p>点一点字母，它们会唱歌哦 🎵<br>点空白的地方，也有惊喜</p>
+  <a class="btn" href="#fun" style="text-decoration:none">开始玩 👇</a>
+</section>
+
+<section id="fun">
+  <h2>🎁 今日开心签</h2>
+  <div class="card"><div id="fortune" aria-live="polite">今天的好运藏在下面的按钮里</div><button class="btn" id="draw">抽一支</button></div>
+</section>
+
+<section>
+  <h2>🎈 戳气球</h2>
+  <p>戳破 15 个气球，解锁一个秘密</p>
+  <div class="card" id="sky"></div>
+  <div id="score" aria-live="polite">已戳破：0 / 15</div>
+</section>
+
+<section>
+  <h2>💌 有一封给你的信</h2>
+  <button class="btn" id="openLetter">拆开看看</button>
+  <div class="card" id="letter"></div>
+</section>
+
+<footer>✨ 愿你每天都笑得很大声 ✨</footer>
+
+<script>
+/* ====== 想改文字，只改这里 ====== */
+const LETTER = `亲爱的 Su Yao：
+
+这是一个只属于你的小网站。
+你总是那么活泼开朗，好像走到哪里，哪里就亮起来。
+希望你不开心的时候来这里戳戳气球，开心的时候也来。
+
+愿你一直这么闪闪发光 ✨`;
+const SECRET = "🏆 秘密解锁：你是全宇宙气球都认输的快乐冠军！";
+const FORTUNES = [
+ "🌞 大吉：今天笑一次，好运加一倍","🍰 宜吃甜食，热量由快乐抵消","🍀 你随口一句话，会让别人开心一整天",
+ "🎤 宜大声唱歌，跑调也算才华","🧋 会有一杯很好喝的东西在等你","🐱 可能遇到一只愿意理你的小猫",
+ "🌈 烦恼自动过期，请放心丢掉","📸 今天的你特别上镜","💤 宜睡懒觉，梦里有好事","🎉 一个小惊喜正在路上"];
+/* ================================ */
+
+const $ = id => document.getElementById(id);
+const colors = ["#ff5d8f","#ffd23f","#3ec5ff","#3ddc97","#9b5de5","#ff8c42"];
+let ac;
+function beep(f){
+  try{
+    ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+    ac.resume();
+    const o=ac.createOscillator(), g=ac.createGain(), t=ac.currentTime;
+    o.type="triangle"; o.frequency.value=f;
+    g.gain.setValueAtTime(.2,t); g.gain.exponentialRampToValueAtTime(.001,t+.4);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t+.4);
+  }catch(e){}
+}
+function burst(x,y,n=10){
+  const e=["🎉","✨","💖","⭐","🌸","🍭"];
+  for(let i=0;i<n;i++){
+    const s=document.createElement("span");
+    s.className="bit"; s.textContent=e[Math.random()*e.length|0];
+    s.style.left=x+"px"; s.style.top=y+"px";
+    s.style.setProperty("--x",(Math.random()*260-130)+"px");
+    s.style.setProperty("--y",(Math.random()*260-150)+"px");
+    document.body.appendChild(s); setTimeout(()=>s.remove(),900);
+  }
+}
+const notes=[523,587,659,784,880]; let k=0;
+[..."SU YAO"].forEach((c,i)=>{
+  const b=document.createElement("button");
+  b.className="key"; b.textContent=c;
+  if(c===" "){b.classList.add("gap"); b.tabIndex=-1;}
+  else{
+    const f=notes[k++]; b.style.background=colors[i];
+    b.onclick=()=>{beep(f); b.classList.remove("jump"); void b.offsetWidth; b.classList.add("jump");};
+  }
+  $("name").appendChild(b);
+});
+document.addEventListener("click",e=>{
+  if(!e.target.closest("button,a,.card")) burst(e.clientX,e.clientY);
+});
+let last=-1;
+$("draw").onclick=e=>{
+  let i; do{i=Math.random()*FORTUNES.length|0}while(i===last); last=i;
+  $("fortune").textContent=FORTUNES[i];
+  const r=e.target.getBoundingClientRect(); burst(r.x+r.width/2,r.y,8); beep(880);
+};
+let score=0, visible=false;
+new IntersectionObserver(e=>visible=e[0].isIntersecting).observe($("sky"));
+setInterval(()=>{
+  if(!visible||document.hidden) return;
+  const b=document.createElement("button");
+  b.className="balloon"; b.setAttribute("aria-label","气球");
+  b.style.left=Math.random()*($("sky").clientWidth-64)+"px";
+  b.style.background=colors[Math.random()*colors.length|0];
+  b.style.animationDuration=(4+Math.random()*3)+"s";
+  b.onpointerdown=b.onclick=()=>{
+    if(b.dataset.done) return; b.dataset.done=1;
+    const r=b.getBoundingClientRect(); burst(r.x+20,r.y+20,6); beep(400+Math.random()*500); b.remove();
+    score++;
+    $("score").textContent = score<15 ? `已戳破：${score} / 15` : `${SECRET}（${score} 个）`;
+    if(score===15) burst(innerWidth/2,innerHeight/2,60);
+  };
+  b.onanimationend=()=>b.remove();
+  $("sky").appendChild(b);
+},600);
+$("letter").textContent=LETTER;
+$("openLetter").onclick=e=>{
+  $("letter").classList.add("open"); e.target.style.display="none";
+  burst(innerWidth/2,innerHeight/2,30);
+};
+</script>
+</body>
+</html>
